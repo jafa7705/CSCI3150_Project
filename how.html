@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical guide to accessible HTML, responsive CSS, inclusive interactions, and testing against WCAG 2.2.">
+  <meta name="theme-color" content="#f4f3ed">
+  <title>How to Build It — Open By Default</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Open By Default home">
+        <span class="brand-mark" aria-hidden="true">OD<span>↗</span></span>
+        <span class="brand-name">OPEN BY<br>DEFAULT<span class="brand-period">.</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="why.html">Why</a></li>
+          <li><a href="what.html">What</a></li>
+          <li><a href="how.html" aria-current="page">How</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <span class="utility-note">A field guide to a more usable web</span>
+        <div class="text-tools" role="group" aria-label="Text size controls">
+          <span class="text-tools-label">Text size</span>
+          <button type="button" data-text-size="down" aria-label="Decrease text size">A−</button>
+          <button type="button" data-text-size="up" aria-label="Increase text size">A+</button>
+          <span class="sr-only" id="text-size-announcement" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero container">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> 03 / How to build it</p>
+      <h1>Good intentions need <span>good code.</span></h1>
+      <p class="page-lede">Accessibility is not a plugin you sprinkle on at the end. It comes from the structure, content, and interaction choices you make while building.</p>
+    </section>
+
+    <section class="container section-block build-start">
+      <div class="section-heading">
+        <p class="eyebrow">Start with the foundation</p>
+        <h2>Build the page so it makes sense before it looks fancy.</h2>
+      </div>
+      <div class="build-grid">
+        <article class="build-card"><span class="build-icon" aria-hidden="true">&lt;/&gt;</span><h3>Use semantic HTML</h3><p>Choose elements for their meaning: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>button</code>, and real heading levels. A logical structure helps keyboard and screen-reader users navigate.</p></article>
+        <article class="build-card"><span class="build-icon" aria-hidden="true">Aa</span><h3>Write clear content</h3><p>Use descriptive headings and link text, explain unfamiliar terms, keep instructions specific, and avoid making users remember information from one screen to the next.</p></article>
+        <article class="build-card"><span class="build-icon" aria-hidden="true">↔</span><h3>Keep it flexible</h3><p>Use responsive layouts, relative units, and flexible spacing. Let people zoom and resize text without losing content or functionality.</p></article>
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="container code-layout">
+        <div class="code-intro">
+          <p class="eyebrow">01 / Structure</p>
+          <h2>Give content a meaningful skeleton.</h2>
+          <p>Use native HTML before reaching for custom widgets. A real button already supports keyboard interaction; a styled <code>div</code> does not.</p>
+          <ul class="check-list">
+            <li>Set the page language with <code>lang</code>.</li>
+            <li>Give every page a unique, useful title.</li>
+            <li>Use one clear <code>h1</code> and nest headings in order.</li>
+            <li>Provide a skip link and named navigation landmarks.</li>
+          </ul>
+        </div>
+        <pre class="code-panel"><code>&lt;body&gt;
+  &lt;a href="#main" class="skip-link"&gt;
+    Skip to main content
+  &lt;/a&gt;
+
+  &lt;header&gt;
+    &lt;nav aria-label="Primary navigation"&gt;
+      &lt;a href="index.html"&gt;Home&lt;/a&gt;
+      &lt;a href="about.html"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main id="main"&gt;
+    &lt;h1&gt;A clear page heading&lt;/h1&gt;
+    &lt;p&gt;Start with meaningful content.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="container section-block">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Perceivable content</p>
+        <h2>Don't make people guess.</h2>
+      </div>
+      <div class="practice-list">
+        <article><span class="practice-mark">A</span><div><h3>Images need context</h3><p>Write useful alternative text for informative images. Use an empty <code>alt=""</code> for purely decorative images so screen readers can skip them.</p></div></article>
+        <article><span class="practice-mark">B</span><div><h3>Media needs alternatives</h3><p>Caption prerecorded video with speech and meaningful sounds. Provide transcripts for audio and video where appropriate, and audio description when important visual information is not spoken.</p></div></article>
+        <article><span class="practice-mark">C</span><div><h3>Color is never the only cue</h3><p>Pair color with text, icons, patterns, or labels. Check text and interface contrast, and make sure focus indicators remain visible.</p></div></article>
+        <article><span class="practice-mark">D</span><div><h3>Let people control the presentation</h3><p>Use scalable text, readable line lengths, comfortable spacing, and layouts that reflow. Avoid text baked into images.</p></div></article>
+      </div>
+    </section>
+
+    <section class="container section-block interaction-section">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Operable interactions</p>
+        <h2>Every control should work without a mouse.</h2>
+      </div>
+      <div class="interaction-grid">
+        <article class="interaction-card"><h3>Keyboard first</h3><p>Tab through the page. Make sure focus is visible, the order is logical, and nothing traps the keyboard. Support Enter and Space on controls using native elements.</p></article>
+        <article class="interaction-card"><h3>Enough time</h3><p>Avoid unnecessary time limits and auto-advancing content. When a time limit is essential, let users extend, adjust, or turn it off when WCAG requires it.</p></article>
+        <article class="interaction-card"><h3>Easy recovery</h3><p>Label form fields, identify errors in text, explain how to fix them, preserve entered information, and confirm before destructive actions.</p></article>
+        <article class="interaction-card"><h3>Room to tap</h3><p>Make touch targets comfortably large and spaced apart. WCAG 2.2 includes a <a href="https://www.w3.org/TR/WCAG22/#target-size-minimum" rel="noopener noreferrer">24 by 24 CSS pixel minimum target-size criterion</a> with exceptions; larger targets are often easier to use.</p></article>
+      </div>
+    </section>
+
+    <section class="container section-block">
+      <div class="section-heading section-heading-row">
+        <div>
+          <p class="eyebrow">04 / Mobile first</p>
+          <h2>Start small. Scale up.</h2>
+        </div>
+        <p class="section-aside">A mobile-first layout begins with the tightest space and adds complexity only when the viewport can support it.</p>
+      </div>
+      <div class="responsive-demo">
+        <div class="responsive-copy">
+          <h3>Flexible beats fixed.</h3>
+          <p>Use fluid containers and relative sizing instead of designing for one exact screen width. Test narrow screens, landscape orientation, zoom, and larger text.</p>
+          <p>Don't hide essential content on mobile. Let columns stack naturally, keep controls reachable, and avoid horizontal scrolling for ordinary text.</p>
+        </div>
+        <pre class="code-panel code-panel-light"><code>/* Mobile-first base styles */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Add columns when there is room */
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="testing-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Test with people, not just tools</p>
+          <h2>Ship after you check.</h2>
+          <p class="section-aside">Automated tools catch some issues. They cannot tell you whether the experience makes sense to the people using it.</p>
+        </div>
+        <ol class="test-steps">
+          <li><span>01</span><div><h3>Validate the code</h3><p>Run the HTML through the <a href="https://validator.w3.org/">W3C HTML Validator</a> and the CSS through the <a href="https://jigsaw.w3.org/css-validator/">W3C CSS Validator</a>.</p></div></li>
+          <li><span>02</span><div><h3>Run an accessibility scan</h3><p>Use tools such as <a href="https://wave.webaim.org/">WAVE</a> or <a href="https://www.deque.com/axe/">axe</a> to find common issues, then review the results instead of treating the score as a pass.</p></div></li>
+          <li><span>03</span><div><h3>Test with a keyboard</h3><p>Unplug the mouse. Navigate every link and control with Tab, Shift+Tab, Enter, Space, and arrow keys where appropriate.</p></div></li>
+          <li><span>04</span><div><h3>Test zoom and assistive technology</h3><p>Check at 200% zoom and on a narrow viewport. Try a screen reader such as VoiceOver or NVDA and listen for a logical reading order and useful control names.</p></div></li>
+          <li><span>05</span><div><h3>Include disabled users</h3><p>Invite people with different disabilities to test realistic tasks. Observe where they pause, get lost, or need help. Fix the design and test again.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container resources-section">
+      <p class="eyebrow">Keep learning / sources</p>
+      <h2>Go deeper than a checklist.</h2>
+      <div class="resource-list">
+        <p><strong>W3C.</strong> <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a> — the current W3C Recommendation used for the technical guidance on this page.</p>
+        <p><strong>W3C Web Accessibility Initiative.</strong> <a href="https://www.w3.org/WAI/standards-guidelines/wcag/glance/">WCAG 2 at a Glance</a> — a quick overview of the four POUR principles.</p>
+        <p><strong>Horton, Sarah, and Whitney Quesenbery.</strong> <a href="https://rosenfeldmedia.com/books/a-web-for-everyone/" rel="noopener noreferrer"><em>A Web for Everyone: Designing Accessible User Experiences.</em></a> Rosenfeld Media, 2014. Chapter 1 excerpt included in the course reading.</p>
+        <p><strong>Lewis, Clayton.</strong> “Cognitive Disabilities.” Chapter 7 in <em>The Universal Access Handbook</em>, pp. 7-101–7-110. Course reading.</p>
+      </div>
+      <p class="source-note">WCAG is a technical standard, not a guarantee that every user need has been met. Pair standards-based checks with real user research and testing.</p>
+    </section>
+
+    <section class="container bottom-cta">
+      <div>
+        <p class="eyebrow">Make it part of your process</p>
+        <h2>Design it in. Don't bolt it on.</h2>
+      </div>
+      <a class="button button-light" href="index.html">Back to the beginning <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="index.html">OPEN BY DEFAULT<span>.</span></a>
+      <p>Better access. Better experiences. A web with room for everyone.</p>
+      <nav aria-label="Footer navigation"><a href="why.html">Why</a><a href="what.html">What</a><a href="how.html" aria-current="page">How</a></nav>
+      <small>© <span data-year>2026</span> Open By Default · A student project</small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn what universal design means, its seven principles, and the POUR framework for web accessibility.">
+  <meta name="theme-color" content="#f4f3ed">
+  <title>What Is Universal Design? — Open By Default</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Open By Default home">
+        <span class="brand-mark" aria-hidden="true">OD<span>↗</span></span>
+        <span class="brand-name">OPEN BY<br>DEFAULT<span class="brand-period">.</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="why.html">Why</a></li>
+          <li><a href="what.html" aria-current="page">What</a></li>
+          <li><a href="how.html">How</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <span class="utility-note">A field guide to a more usable web</span>
+        <div class="text-tools" role="group" aria-label="Text size controls">
+          <span class="text-tools-label">Text size</span>
+          <button type="button" data-text-size="down" aria-label="Decrease text size">A−</button>
+          <button type="button" data-text-size="up" aria-label="Increase text size">A+</button>
+          <span class="sr-only" id="text-size-announcement" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero container">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> 02 / What it means</p>
+      <h1>Universal design is a <span>mindset</span>, not a template.</h1>
+      <p class="page-lede">It means planning for a wide range of people and situations from the beginning—so the main experience is usable by as many people as possible, without forcing everyone into the same way of interacting.</p>
+    </section>
+
+    <section class="container definition-panel">
+      <p class="eyebrow">A working definition</p>
+      <p class="definition-text">Design products and environments to be usable by all people, to the greatest extent possible, without the need for adaptation or specialized design.</p>
+      <p class="definition-credit">— RONALD L. MACE, DEFINITION OF UNIVERSAL DESIGN</p>
+    </section>
+
+    <section class="container split-section">
+      <div class="split-label">
+        <p class="eyebrow">Universal design vs. accessibility</p>
+        <p class="big-statement">Meet the standard. Then keep going.</p>
+      </div>
+      <div class="split-copy">
+        <p>Accessibility work removes barriers so people with disabilities can access and use a product. Universal design takes a broader, proactive view: anticipate a range of abilities, preferences, and contexts while the product is being planned.</p>
+        <p>They are partners, not competitors. Accessibility standards give teams concrete requirements; universal design helps teams ask who might be left out and what flexible solutions could work better.</p>
+        <p>Universal design is not a promise that one interface will be perfect for literally everyone. It is a commitment to reduce barriers, offer meaningful choices, and avoid making people ask for a separate experience whenever possible.</p>
+      </div>
+    </section>
+
+    <section class="container section-block">
+      <div class="section-heading section-heading-row">
+        <div>
+          <p class="eyebrow">The seven principles</p>
+          <h2>A practical lens for better design.</h2>
+        </div>
+        <p class="section-aside">Originally developed for environments and products, these principles translate well to digital experiences.</p>
+      </div>
+      <div class="principles-grid">
+        <article class="principle-card"><span>01</span><h3>Equitable use</h3><p>Offer the same or equivalent experience without excluding or stigmatizing a group. Example: provide captions within the video player, not on a separate page.</p></article>
+        <article class="principle-card"><span>02</span><h3>Flexibility in use</h3><p>Support different preferences and ways of interacting. Example: allow keyboard, touch, and mouse input.</p></article>
+        <article class="principle-card"><span>03</span><h3>Simple & intuitive</h3><p>Make the experience easy to understand regardless of experience, language, or concentration. Example: use clear labels and predictable navigation.</p></article>
+        <article class="principle-card"><span>04</span><h3>Perceptible information</h3><p>Communicate information in ways people can perceive. Example: pair meaningful text with icons and never rely on color alone.</p></article>
+        <article class="principle-card"><span>05</span><h3>Tolerance for error</h3><p>Reduce the impact of mistakes and make recovery clear. Example: confirm destructive actions and explain how to fix form errors.</p></article>
+        <article class="principle-card"><span>06</span><h3>Low physical effort</h3><p>Make tasks comfortable and efficient. Example: avoid tiny controls, repetitive actions, and unnecessary precision.</p></article>
+        <article class="principle-card principle-card-wide"><span>07</span><h3>Size & space for approach and use</h3><p>Give people enough room to reach and operate controls. In digital design, this includes touch target size, spacing, zoom support, and layouts that work across screen sizes.</p></article>
+      </div>
+      <p class="source-note">Principle descriptions adapted from the seven Principles of Universal Design as summarized in the course reading, <a href="https://rosenfeldmedia.com/books/a-web-for-everyone/" rel="noopener noreferrer"> <em>A Web for Everyone</em></a>, Chapter 1.</p>
+    </section>
+
+    <section class="pour-section">
+      <div class="container">
+        <div class="section-heading section-heading-row pour-heading">
+          <div>
+            <p class="eyebrow">The web standard lens</p>
+            <h2>Remember POUR.</h2>
+          </div>
+          <p class="section-aside">WCAG organizes its requirements around four principles. Think of them as a quick mental check for every page and interaction.</p>
+        </div>
+        <div class="pour-grid">
+          <article><span class="pour-letter">P</span><div><h3>Perceivable</h3><p>Can people get the information? Provide text alternatives, captions, sufficient contrast, and content that works with assistive technology.</p></div></article>
+          <article><span class="pour-letter">O</span><div><h3>Operable</h3><p>Can people use the controls? Support keyboard access, visible focus, enough time, and navigation that is easy to find.</p></div></article>
+          <article><span class="pour-letter">U</span><div><h3>Understandable</h3><p>Can people follow the content and interface? Write clearly, keep patterns predictable, and help people prevent and correct errors.</p></div></article>
+          <article><span class="pour-letter">R</span><div><h3>Robust</h3><p>Does the site work with different browsers and assistive technologies? Use valid, semantic code and standard controls.</p></div></article>
+        </div>
+        <p class="pour-source">Source: W3C, Web Content Accessibility Guidelines (WCAG) 2.2.</p>
+      </div>
+    </section>
+
+    <section class="container bottom-cta">
+      <div>
+        <p class="eyebrow">Ready to make it real?</p>
+        <h2>Turn principles into code.</h2>
+      </div>
+      <a class="button button-light" href="how.html">Open the practical guide <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="index.html">OPEN BY DEFAULT<span>.</span></a>
+      <p>Better access. Better experiences. A web with room for everyone.</p>
+      <nav aria-label="Footer navigation"><a href="why.html">Why</a><a href="what.html" aria-current="page">What</a><a href="how.html">How</a></nav>
+      <small>© <span data-year>2026</span> Open By Default · A student project</small>
+    </div>
+  </footer>
+</body>
+</html>
